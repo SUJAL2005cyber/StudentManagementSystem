@@ -1,0 +1,543 @@
+
+/* =========================================
+   STUDENT MANAGEMENT SYSTEM
+   Black, White & Lavender Glassmorphism
+========================================= */
+
+/* Colour variables */
+:root {
+    --background: #0a0a0c;
+    --white: #f5f5f5;
+    --lavender: #c4b5fd;
+    --lavender-light: #ddd6fe;
+    --lavender-dark: #8b5cf6;
+    --muted: #a1a1aa;
+    --glass: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.12);
+}
+
+/* Global reset */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+}
+
+/* Website background */
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    color: var(--white);
+    background:
+            radial-gradient(
+                    ellipse at 90% 10%,
+                    rgba(167, 139, 250, 0.15),
+                    transparent 40%
+            ),
+            radial-gradient(
+                    ellipse at 10% 80%,
+                    rgba(139, 92, 246, 0.10),
+                    transparent 40%
+            ),
+            var(--background);
+
+    background-attachment: fixed;
+}
+
+/* Text selection */
+::selection {
+    background: var(--lavender);
+    color: #111111;
+}
+
+/* Header */
+header {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--glass-border);
+    text-align: center;
+    padding: 40px 20px;
+}
+
+header h1 {
+    font-size: clamp(25px, 4vw, 36px);
+    font-weight: 700;
+    letter-spacing: -1.5px;
+    color: var(--white);
+}
+
+header p {
+    margin-top: 12px;
+    color: var(--lavender);
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* Main container */
+.container {
+    width: 92%;
+    max-width: 1200px;
+    margin: 35px auto;
+    flex: 1;
+    animation: fadeIn 0.7s ease;
+}
+
+/* Dashboard */
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-bottom: 28px;
+}
+
+/* Common glass box design */
+.stat-card,
+.card {
+    background: linear-gradient(
+            135deg,
+            rgba(255, 255, 255, 0.07),
+            rgba(255, 255, 255, 0.02)
+    );
+
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+
+    border: 1px solid var(--glass-border);
+    border-radius: 18px;
+
+    box-shadow:
+            0 8px 32px rgba(0, 0, 0, 0.25),
+            inset 0 1px 0 rgba(255, 255, 255, 0.04);
+
+    transition:
+            border-color 0.3s ease,
+            box-shadow 0.3s ease,
+            transform 0.3s ease;
+}
+
+/* Dashboard cards */
+.stat-card {
+    position: relative;
+    overflow: hidden;
+    padding: 30px 20px;
+    text-align: center;
+}
+
+.stat-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 20%;
+    width: 60%;
+    height: 1px;
+
+    background: linear-gradient(
+            90deg,
+            transparent,
+            var(--lavender),
+            transparent
+    );
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(196, 181, 253, 0.45);
+    box-shadow: 0 10px 35px rgba(139, 92, 246, 0.12);
+}
+
+.stat-card h3 {
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.stat-card h2 {
+    margin-top: 15px;
+    font-size: 42px;
+    font-weight: 700;
+    color: var(--lavender);
+    text-shadow: 0 0 25px rgba(196, 181, 253, 0.2);
+}
+
+/* Form and table cards */
+.card {
+    padding: 30px;
+    margin-bottom: 28px;
+}
+
+.card:hover {
+    border-color: rgba(196, 181, 253, 0.25);
+}
+
+.card h2 {
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+    margin-bottom: 25px;
+    padding-left: 12px;
+    border-left: 3px solid var(--lavender);
+}
+
+/* Form layout */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    margin-bottom: 25px;
+}
+
+/* Labels */
+label {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 12px;
+    font-weight: 500;
+    color: #d4d4d8;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* Input fields */
+input {
+    width: 100%;
+    padding: 14px 16px;
+    background: rgba(0, 0, 0, 0.25);
+    border: 1px solid var(--glass-border);
+    border-radius: 10px;
+    color: var(--white);
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+
+    transition:
+            border-color 0.3s ease,
+            background 0.3s ease,
+            box-shadow 0.3s ease;
+}
+
+input::placeholder {
+    color: #85858f;
+}
+
+input:hover {
+    border-color: rgba(196, 181, 253, 0.35);
+}
+
+input:focus {
+    border-color: var(--lavender);
+    background: rgba(196, 181, 253, 0.04);
+    box-shadow: 0 0 0 4px rgba(196, 181, 253, 0.09);
+}
+
+input:read-only {
+    color: var(--muted);
+    cursor: not-allowed;
+}
+
+/* Primary buttons */
+button {
+    padding: 13px 22px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+
+    background: linear-gradient(
+            135deg,
+            var(--lavender-light),
+            var(--lavender)
+    );
+
+    color: #17121f;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+
+    transition:
+            transform 0.25s ease,
+            box-shadow 0.25s ease,
+            background 0.25s ease;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 22px rgba(196, 181, 253, 0.25);
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+button:focus-visible {
+    outline: 2px solid var(--white);
+    outline-offset: 4px;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Cancel button */
+.secondary {
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--white);
+    border: 1px solid var(--glass-border);
+    margin-left: 8px;
+}
+
+.secondary:hover {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+/* Edit button */
+.edit-btn {
+    background: rgba(196, 181, 253, 0.08);
+    color: var(--lavender);
+    border: 1px solid rgba(196, 181, 253, 0.25);
+    padding: 8px 14px;
+    font-size: 12px;
+    margin: 3px;
+}
+
+.edit-btn:hover {
+    background: var(--lavender);
+    color: #111111;
+}
+
+/* Delete button - monochrome style */
+.delete-btn {
+    background: rgba(255, 255, 255, 0.04);
+    color: #d4d4d8;
+    border: 1px solid var(--glass-border);
+    padding: 8px 14px;
+    font-size: 12px;
+    margin: 3px;
+}
+
+.delete-btn:hover {
+    background: var(--white);
+    color: #111111;
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
+}
+
+/* Search bar */
+#search {
+    margin-bottom: 25px;
+    padding: 15px 18px;
+    background: rgba(0, 0, 0, 0.2);
+}
+
+/* Table wrapper */
+.table-wrapper {
+    overflow-x: auto;
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+}
+
+/* Student table */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+/* Table headings */
+th {
+    background: rgba(196, 181, 253, 0.07);
+    color: var(--lavender);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+/* Table cells */
+th,
+td {
+    padding: 17px 16px;
+    text-align: left;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+td {
+    color: #e4e4e7;
+    font-size: 14px;
+}
+
+td:nth-child(5) {
+    color: var(--lavender);
+    font-weight: 600;
+}
+
+tbody tr {
+    transition: background 0.25s ease;
+}
+
+tbody tr:hover {
+    background: rgba(196, 181, 253, 0.05);
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Success and error messages */
+#message {
+    margin-top: 18px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+#message:empty {
+    display: none;
+}
+
+.success {
+    color: var(--lavender-light);
+    padding: 12px 16px;
+    border-radius: 8px;
+    background: rgba(196, 181, 253, 0.08);
+    border: 1px solid rgba(196, 181, 253, 0.2);
+}
+
+.error {
+    color: #fca5a5;
+    padding: 12px 16px;
+    border-radius: 8px;
+    background: rgba(239, 68, 68, 0.08);
+    border: 1px solid rgba(239, 68, 68, 0.2);
+}
+
+/* Footer */
+footer {
+    background: rgba(255, 255, 255, 0.02);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border-top: 1px solid var(--glass-border);
+    color: var(--muted);
+    text-align: center;
+    padding: 24px 15px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+}
+
+::-webkit-scrollbar-track {
+    background: #111114;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #514665;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--lavender);
+}
+
+/* Page loading animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Tablet responsive design */
+@media (max-width: 900px) {
+    .container {
+        width: 94%;
+    }
+
+    .card {
+        padding: 22px;
+    }
+
+    .dashboard {
+        gap: 15px;
+    }
+
+    .stat-card h2 {
+        font-size: 34px;
+    }
+}
+
+/* Mobile responsive design */
+@media (max-width: 650px) {
+    header {
+        padding: 28px 15px;
+    }
+
+    header p {
+        font-size: 10px;
+        letter-spacing: 1px;
+    }
+
+    .container {
+        width: 94%;
+        margin: 20px auto;
+    }
+
+    .dashboard,
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .card {
+        padding: 18px;
+        border-radius: 14px;
+    }
+
+    .stat-card {
+        padding: 22px;
+    }
+
+    .card h2 {
+        font-size: 19px;
+    }
+
+    th,
+    td {
+        padding: 12px;
+    }
+
+    footer {
+        font-size: 10px;
+    }
+}
+
+/* Accessibility: reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+
